@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHORRIX | Tu billetera móvil de ahorro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#FFD60A; --k:#000; --b:#1F6FFF; --w:#fff; --g:#f4f4f0;
+  --display:'Unbounded','Arial Black',sans-serif;
+  --body:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--k);background:var(--w);line-height:1.55;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* líneas azules de marca */
+.lines{background-image:repeating-linear-gradient(115deg,transparent 0 46px,rgba(31,111,255,.55) 46px 48px)}
+
+/* header */
+header{background:var(--k);position:sticky;top:0;z-index:20;border-bottom:3px solid var(--b)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--y);font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.5px}
+.brand svg{width:40px;height:40px}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--w);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--y)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* botones */
+.btn{position:relative;overflow:hidden;display:inline-block;border:3px solid var(--k);background:var(--y);color:var(--k);font:600 17px var(--body);padding:14px 26px;border-radius:14px;cursor:pointer;text-decoration:none;box-shadow:5px 5px 0 var(--b);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--b)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--b)}
+.btn.dark{background:var(--k);color:var(--y);border-color:var(--y)}
+.btn.sm{padding:10px 18px;font-size:15px;box-shadow:3px 3px 0 var(--b)}
+.ripple{position:absolute;border-radius:50%;background:rgba(0,0,0,.25);transform:scale(0);animation:rp .6s linear;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+
+/* hero */
+.hero{background-color:var(--k);color:var(--w);padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font:800 clamp(34px,5.4vw,60px)/1.08 var(--display);color:var(--y);margin-bottom:20px}
+.hero p{font-size:20px;max-width:30em;margin-bottom:30px;color:#e9e9e9}
+.hero .cta{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* teléfono */
+.phone{width:290px;margin:0 auto;background:var(--w);border:6px solid var(--y);border-radius:38px;padding:22px 18px;box-shadow:12px 12px 0 var(--b);color:var(--k);transform:rotate(3deg)}
+.phone small{color:#555;font-weight:500}
+.bal{font:800 36px var(--display);margin:4px 0 14px}
+.bar{height:14px;border:2px solid var(--k);border-radius:99px;overflow:hidden;background:var(--g)}
+.bar i{display:block;height:100%;width:0;background:var(--y);border-right:2px solid var(--k);transition:width .6s}
+.meta{display:flex;justify-content:space-between;font-size:14px;margin:8px 0 16px}
+.phone .btn{width:100%;text-align:center}
+.coins{position:absolute;pointer-events:none}
+.coin{position:fixed;width:22px;height:22px;border-radius:50%;background:var(--y);border:3px solid var(--k);z-index:50;animation:fall 1s ease-in forwards}
+@keyframes fall{to{transform:translateY(130px) rotate(360deg);opacity:0}}
+
+/* secciones */
+section{padding:84px 0}
+h2{font:800 clamp(26px,3.6vw,40px)/1.15 var(--display);margin-bottom:14px}
+.lead{max-width:36em;margin-bottom:40px;color:#333}
+
+/* beneficios */
+.ben{list-style:none;border-top:3px solid var(--k)}
+.ben li{display:grid;grid-template-columns:240px 1fr;gap:20px;padding:24px 0;border-bottom:3px solid var(--b)}
+.ben h3{font:600 20px var(--display)}
+@media(max-width:700px){.ben li{grid-template-columns:1fr;gap:6px}}
+
+/* simulador */
+.sim{background:var(--y)}
+.sim .box{background:var(--k);color:var(--w);border-radius:26px;padding:36px;border:3px solid var(--k);box-shadow:10px 10px 0 var(--b)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.chip{border:2px solid var(--y);background:transparent;color:var(--y);font:500 16px var(--body);padding:9px 18px;border-radius:99px;cursor:pointer;transition:.15s}
+.chip:hover{background:rgba(255,214,10,.18)}
+.chip[aria-pressed="true"]{background:var(--y);color:var(--k)}
+label{display:block;font-weight:500;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--y);height:28px}
+.res{margin-top:24px;font:800 clamp(22px,3vw,32px)/1.25 var(--display);color:var(--y)}
+.res span{color:var(--w)}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;border-left:6px solid var(--b);padding-left:20px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:42px;height:42px;background:var(--k);color:var(--y);font:800 18px var(--display);border-radius:12px;margin-bottom:10px}
+.steps h3{font-size:20px;margin-bottom:4px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* cierre */
+.final{background-color:var(--k);color:var(--w);text-align:center}
+.final h2{color:var(--y)}
+.final p{margin:0 auto 28px;max-width:30em}
+footer{background:var(--k);color:#bbb;border-top:3px solid var(--b);padding:26px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--y);color:var(--k);border:3px solid var(--k);box-shadow:5px 5px 0 var(--b);padding:12px 22px;border-radius:14px;font-weight:600;transition:transform .3s;z-index:60}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="AHORRIX, inicio">
+      <!-- LOGO: cambia el nombre en el texto y los colores en :root -->
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#FFD60A" stroke="#1F6FFF" stroke-width="3"/>
+        <path d="M2 40 L40 2 M2 54 L54 2 M14 62 L62 14" stroke="#1F6FFF" stroke-width="2.5" fill="none"/>
+        <rect x="14" y="20" width="36" height="26" rx="7" fill="#000"/>
+        <rect x="38" y="28" width="16" height="10" rx="5" fill="#FFD60A" stroke="#000" stroke-width="2"/>
+        <circle cx="45" cy="33" r="2.4" fill="#000"/>
+        <path d="M20 14 h14" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      AHORRIX
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#pasos">Cómo empezar</a></li>
+      </ul>
+    </nav>
+    <a class="btn sm" href="#contacto">Abrir mi cuenta</a>
+  </div>
+</header>
+
+<main>
+<section class="hero lines" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Ahorra desde tu celular, a tu ritmo.</h1>
+      <p>Guarda desde Bs 1, ponle meta a tus ahorros y mira cómo crecen. Sin filas, sin papeleos.</p>
+      <div class="cta">
+        <a class="btn" href="#contacto">Quiero empezar</a>
+        <a class="btn dark" href="#simulador">Calcular mi meta</a>
+      </div>
+    </div>
+    <div class="phone" aria-label="Ejemplo de la app">
+      <small>Meta: Celular nuevo</small>
+      <div class="bal" id="bal">Bs 0</div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+      <div class="meta"><span id="pct">0%</span><span>Bs 2.000</span></div>
+      <button class="btn" id="saveBtn" type="button">Ahorrar Bs 50</button>
+    </div>
+  </div>
+</section>
+
+<section id="beneficios">
+  <div class="wrap">
+    <h2>Pensada para tu día a día</h2>
+    <p class="lead">Todo lo que necesitas para guardar plata sin complicarte.</p>
+    <ul class="ben">
+      <li><h3>Metas con nombre</h3><p>Crea una meta para tu viaje, tu moto o tu emergencia y sigue el avance en tiempo real.</p></li>
+      <li><h3>Ahorro automático</h3><p>Programa un monto semanal o mensual y la billetera lo aparta por ti.</p></li>
+      <li><h3>Depósitos por QR</h3><p>Carga saldo con QR desde la app de tu banco, en segundos.</p></li>
+      <li><h3>Seguridad</h3><p>Acceso con PIN y verificación en cada movimiento. Tu dinero siempre está protegido.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sim" id="simulador">
+  <div class="wrap">
+    <div class="box">
+      <h2 style="color:var(--y)">¿En cuánto tiempo llegas a tu meta?</h2>
+      <div class="chips" role="group" aria-label="Elige tu meta">
+        <button class="chip" data-goal="2000" data-name="un celular" aria-pressed="true" type="button">Celular</button>
+        <button class="chip" data-goal="5000" data-name="un viaje" aria-pressed="false" type="button">Viaje</button>
+        <button class="chip" data-goal="12000" data-name="una moto" aria-pressed="false" type="button">Moto</button>
+        <button class="chip" data-goal="1000" data-name="tu fondo de emergencia" aria-pressed="false" type="button">Emergencia</button>
+      </div>
+      <label for="weekly">Ahorro por semana: <strong id="wv">Bs 50</strong></label>
+      <input type="range" id="weekly" min="10" max="500" step="10" value="50">
+      <p class="res" id="res" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="pasos">
+  <div class="wrap">
+    <h2>Empieza en 3 pasos</h2>
+    <p class="lead">Menos de cinco minutos desde tu celular.</p>
+    <ol class="steps">
+      <li><h3>Regístrate</h3><p>Con tu número de celular y tu carnet.</p></li>
+      <li><h3>Crea tu meta</h3><p>Elige el monto y la fecha que quieres lograr.</p></li>
+      <li><h3>Deposita y ahorra</h3><p>Carga por QR o activa el ahorro automático.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="final lines" id="contacto">
+  <div class="wrap">
+    <h2>Tu primer ahorro empieza hoy</h2>
+    <p>Escríbenos y te ayudamos a abrir tu cuenta.</p>
+    <a class="btn" href="https://wa.me/591XXXXXXXX?text=Hola%2C%20quiero%20abrir%20mi%20cuenta" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AHORRIX. Todos los derechos reservados.</span>
+    <span>Tu nombre de empresa · Cochabamba, Bolivia</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'Bs '+n.toLocaleString('es-BO');
+
+// efecto ondulación en todos los botones
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',e=>{
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height);
+  const d=document.createElement('span');d.className='ripple';
+  d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  b.appendChild(d);setTimeout(()=>d.remove(),600);
+}));
+
+// aviso
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+// teléfono interactivo
+let saved=0;const GOAL=2000,STEP=50;
+$('saveBtn').addEventListener('click',e=>{
+  if(saved>=GOAL){saved=0;toast('Meta reiniciada');}
+  else{saved=Math.min(GOAL,saved+STEP);
+    const r=e.currentTarget.getBoundingClientRect();
+    for(let i=0;i<5;i++){const c=document.createElement('span');c.className='coin';
+      c.style.left=(r.left+r.width/2-11+(i-2)*24)+'px';c.style.top=(r.top-10)+'px';c.style.animationDelay=(i*70)+'ms';
+      document.body.appendChild(c);setTimeout(()=>c.remove(),1200);}
+    toast(saved>=GOAL?'¡Meta cumplida!':'Ahorraste '+fmt(STEP));}
+  const p=Math.round(saved/GOAL*100);
+  $('bal').textContent=fmt(saved);$('pct').textContent=p+'%';
+  $('fill').style.width=p+'%';$('bar').setAttribute('aria-valuenow',p);
+  e.currentTarget.firstChild.textContent=saved>=GOAL?'Empezar otra meta':'Ahorrar '+fmt(STEP);
+});
+
+// simulador
+let goal=2000,name='un celular';
+function calc(){
+  const w=+$('weekly').value;$('wv').textContent=fmt(w);
+  const weeks=Math.ceil(goal/w),months=(weeks/4.345).toFixed(1).replace('.0','');
+  $('res').innerHTML=`Llegas a <span>${fmt(goal)}</span> para ${name} en <span>${weeks} semanas</span> (${months} meses).`;
+}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed','true');goal=+c.dataset.goal;name=c.dataset.name;calc();
+}));
+$('weekly').addEventListener('input',calc);calc();
+</script>
+</body>
+</html>
